@@ -1,6 +1,6 @@
---- usb.ids.converted	2026-07-30 09:21:24.771305230 +0200
-+++ usb.ids.step1	2026-07-30 09:21:45.663199420 +0200
-@@ -24541,7 +24541,7 @@
+--- usb.ids.converted	2026-12-03 08:36:12.699363287 +0100
++++ usb.ids.step1	2026-12-03 08:36:24.201303401 +0100
+@@ -24544,7 +24544,7 @@
  	031  \ and | (Backslash and Bar)
  	032  # and ~ (Hash and Tilde, Non-US Keyboard near right shift)
  	033  ; and : (Semicolon and Colon)

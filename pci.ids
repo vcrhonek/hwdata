@@ -1,8 +1,8 @@
 #
 #	List of PCI IDs
 #
-#	Version: 2026.10.31
-#	Date:    2026-10-31 03:15:02
+#	Version: 2026.12.03
+#	Date:    2026-12-03 03:15:02
 #
 #	Maintained by Albert Pool, Martin Mares, and other volunteers from
 #	the PCI ID Project at https://pci-ids.ucw.cz/.
@@ -168,6 +168,8 @@
 	0000  Propolis NVMe Controller
 	0001  Propolis xHCI Controller
 	0002  Propolis PCI-PCI Bridge
+	0003  Redhawk Communication Processor
+		01de fff7  Metro Baseboard
 # probably misprogrammed Intel Atom C2338 on Dell 0K8Y0N board
 0200  Dell (wrong ID)
 # 021b is not Compaq but there is a board misprogrammed
@@ -4600,11 +4602,15 @@
 	9918  Trinity [Radeon HD 7600G]
 	9919  Trinity [Radeon HD 7500G]
 	991e  Bishop [Xbox One S APU]
-	9920  Liverpool [Playstation 4 APU]
+# Starsha is the VBIOS image name, not the chip. Bracket should hold the product name.
+	9920  Liverpool [PlayStation 4]
 	9921  Liverpool HDMI/DP Audio Controller
-	9922  Starshp
-	9923  Starsha2 [Kingston/Clayton]
-	9924  Gladius
+# PlayStation 4 (CUH-12xx) APU GPU, Belize southbridge. CPUID 0x710f31. VBIOS ThPStarsha.b.
+	9922  Liverpool+ [PlayStation 4]
+# PlayStation 4 Slim APU GPU, Belize or Baikal southbridge. CPUID 0x710fa0/0x710fc0/0x710f81. VBIOS KgStarsha2.b.
+	9923  Liverpool2 [PlayStation 4 Slim]
+# PlayStation 4 Pro APU GPU. CPUID 0x740f11/0x740f12. VBIOS GLRoma.bin (ATOM 113-Roma-012).
+	9924  Gladius [PlayStation 4 Pro]
 	9925  Kingston/Clayton/Jupiter/Gladius/Montego HDMI Controller
 	9926  Jupiter
 	9990  Trinity 2 [Radeon HD 7520G]
@@ -5198,6 +5204,13 @@
 	1101  K8 [Athlon64/Opteron] Address Map
 	1102  K8 [Athlon64/Opteron] DRAM Controller
 	1103  K8 [Athlon64/Opteron] Miscellaneous Control
+	1105  Venice SP7 IOMMU
+	1106  Venice SP7 RCEC
+	1107  Venice SP7 PCIe Dummy Host Bridge
+	1108  Venice SP7 PCIe/CXL GPP Bridge
+	1109  Venice SP7 PCIe GPP Bridge
+	110a  Venice SP7 PCIe DDR-SSB Tunnel
+	110b  Venice SP7 Root Complex
 	1110  Krackan Internal PCIe GPP Bridge 0 to Bus A
 	1111  Krackan Internal PCIe GPP Bridge 0 to Bus B
 	1112  Krackan Internal PCIe GPP Bridge 0 to Bus C
@@ -5248,6 +5261,14 @@
 	124d  Krackan Data Fabric; Function 5
 	124e  Krackan Data Fabric; Function 6
 	124f  Krackan Data Fabric; Function 7
+	1278  Venice SP8 Data Fabric; Function 0
+	1279  Venice SP8 Data Fabric; Function 1
+	127a  Venice SP8 Data Fabric; Function 2
+	127b  Venice SP8 Data Fabric; Function 3
+	127c  Venice SP8 Data Fabric; Function 4
+	127d  Venice SP8 Data Fabric; Function 5
+	127e  Venice SP8 Data Fabric; Function 6
+	127f  Venice SP8 Data Fabric; Function 7
 	12b8  Strix Halo Data Fabric; Function 0
 	12b9  Strix Halo Data Fabric; Function 1
 	12ba  Strix Halo Data Fabric; Function 2
@@ -5264,6 +5285,14 @@
 	12c5  Turin Data Fabric; Function 5
 	12c6  Turin Data Fabric; Function 6
 	12c7  Turin Data Fabric; Function 7
+	12c8  Venice SP7 Data Fabric; Function 0
+	12c9  Venice SP7 Data Fabric; Function 1
+	12ca  Venice SP7 Data Fabric; Function 2
+	12cb  Venice SP7 Data Fabric; Function 3
+	12cc  Venice SP7 Data Fabric; Function 4
+	12cd  Venice SP7 Data Fabric; Function 5
+	12ce  Venice SP7 Data Fabric; Function 6
+	12cf  Venice SP7 Data Fabric; Function 7
 	12f8  Phoenix2 Data Fabric; Function 0
 	12f9  Phoenix2 Data Fabric; Function 1
 	12fa  Phoenix2 Data Fabric; Function 2
@@ -5525,6 +5554,7 @@
 	153c  Turin RCEC
 	153d  Turin PCIe Dummy Host Bridge
 	153e  Turin GPP Bridge
+		01de fff7  Metro Baseboard
 		01de fff8  Cosmo Baseboard
 	1540  Kryptos/Cato/Garfield/Garfield+/Arlene/Pooky HT Configuration
 	1541  Kryptos/Cato/Garfield/Garfield+/Arlene/Pooky Address Maps
@@ -5806,9 +5836,28 @@
 	1716  Family 12h/14h Processor Function 5
 	1718  Family 12h/14h Processor Function 6
 	1719  Family 12h/14h Processor Function 7
+	17d0  Venice Internal PCIe GPP Bridge to Bus [D:C]
+	17d1  Venice PCIe Dummy Function
+	17d2  Venice SP7 USB 3.2 xHCI
+	17d3  Venice PCIe Dummy Function
+	17d4  Venice Primary PCIe NTV/vNTB
+	17d5  Venice Secondary PCIe vNTB
+	17d6  Venice SDXI DACC
+	17d7  Venice NTB
+	17d8  Venice ASP
+	17d9  Venice SDXI DACC VF
 	17e0  Strix/Krackan/Strix Halo CCP/ASP
 	17f0  Strix/Krackan/Krackan2/Strix Halo Neural Processing Unit
 		17aa 3847  IdeaPad Slim 5 16AGP11
+	1b30  Venice SP8 Root Complex
+	1b31  Venice SP8 IOMMU
+	1b32  Venice SP8 RCEC
+	1b33  Venice SP8 PCIe Dummy Host Bridge
+	1b34  Venice SP8 PCIe/CXL GPP Bridge
+	1b35  Venice SP8 PCIe GPP Bridge
+	1b36  Venice SP8 PCIe DDR-SSB Tunnel
+	1b37  Venice Internal PCIe GPP Bridge to Bus [F:E]
+	1b38  Venie SP8 USB 3.2 xHCI
 	2000  79C97x [PCnet32 LANCE]
 		1014 2000  NetFinity 10/100 Fast Ethernet
 		1022 2000  PCnet - Fast 79C971
@@ -8995,7 +9044,6 @@
 	764d  PXI-2521
 	764e  PXI-2522
 	764f  PXI-2523
-	7652  PXIe-4080
 	7654  PXI-2796
 	7655  PXI-2797
 	7656  PXI-2798
@@ -9010,14 +9058,7 @@
 	76a3  PXIe-6535B
 	76a4  PXIe-6536B
 	76a5  PXIe-6537B
-	76d8  PXIe-4081
-	76d9  PXIe-4082
-	77a8  PXIe-6375
 	783e  PXI-8368
-	7882  PXIe-6376
-	7883  PXIe-6378
-	799e  PXIe-6386
-	799f  PXIe-6396
 	9020  PXI-2501
 	9030  PXI-2503
 	9040  PXI-2527
@@ -13670,8 +13711,10 @@
 	25fa  GA107 [RTX A2000 Embedded GPU]
 	25fb  GA107 [RTX A500 Embedded GPU]
 	2681  AD102 [RTX TITAN Ada]
+	2682  AD102 [GeForce RTX 4090 Ti]
 	2684  AD102 [GeForce RTX 4090]
 	2685  AD102 [GeForce RTX 4090 D]
+	2687  AD102 [GeForce RTX 4080]
 	2689  AD102 [GeForce RTX 4070 Ti SUPER]
 	26af  AD102 [PG137]
 	26b1  AD102GL [RTX 6000 Ada Generation]
@@ -13759,6 +13802,7 @@
 	2bb5  GB202GL [RTX PRO 6000 Blackwell Server Edition]
 	2bb9  GB202GL [RTX 6000D]
 	2bbc  GB202GL [RTX PRO 6000D Blackwell Max-Q Workstation Edition]
+	2bbd  GB202GL [RTX PRO 5500 Blackwell Workstation Edition]
 	2c02  GB203 [GeForce RTX 5080]
 	2c05  GB203 [GeForce RTX 5070 Ti]
 	2c09  GB203 [GeForce RTX 5070]
@@ -13805,6 +13849,7 @@
 	2f38  GB205GLM [RTX PRO 3000 Blackwell Generation Laptop GPU]
 	2f58  GB205M [GeForce RTX 5070 Ti Mobile]
 	2f80  GB205 High Definition Audio Controller
+	2f88  T256
 	2f95  TB500 RP x16
 	2f96  TB500 RP x8
 	2f97  TB500 RP x4
@@ -13814,7 +13859,7 @@
 	3002  GR100
 	3021  GR100 [PCIe Faber]
 	3040  GR100 [Reserved Dev ID B]
-	3041  GR100
+	3041  GR100 [VR NVL72 / NVL4]
 	307e  GR100
 	307f  GR100
 	3080  GR102 [Reserved Dev ID A]
@@ -14294,6 +14339,7 @@
 		17aa 4923  IdeaPad Slim 5 16AGP11
 	892d  RTL8922DE-VS 802.11be PCIe Wireless Network Adapter
 	895d  RTL8922DE-VV 802.11be PCIe Wireless Network Adapter
+	9100  RTL9100 SATA Controller
 	a85a  RTL8852AE WiFi 6 802.11ax PCIe Adapter
 	b520  RTL8852BE-VT PCIe 802.11ax Wireless Network Controller
 	b723  RTL8723BE PCIe Wireless Network Adapter
@@ -17470,14 +17516,17 @@
 	6348  PM63048 Switchtec PSX 48xG6 Programmable PCIe Switch
 	6360  PM63160 Switchtec PSX 160xG6 Programmable PCIe Switch
 	6364  PM63064 Switchtec PSX 64xG6 Programmable PCIe Switch
+	7020  PM70320 Switchtec PFXs 320xG7 Secure-capable Fanout PCIe Switch
 	7044  PM70144 Switchtec PFXs 144xG7 Secure-capable Fanout PCIe Switch
 	7048  PM70048 Switchtec PFXs 48xG7 Secure-capable Fanout PCIe Switch
 	7060  PM70160 Switchtec PFXs 160xG7 Secure-capable Fanout PCIe Switch
 	7064  PM70064 Switchtec PFXs 64xG7 Secure-capable Fanout PCIe Switch
+	7120  PM71320 Switchtec PSXs 320xG7 Secure-capable Programmable PCIe Switch
 	7144  PM71144 Switchtec PSXs 144xG7 Secure-capable Programmable PCIe Switch
 	7148  PM71048 Switchtec PSXs 48xG7 Secure-capable Programmable PCIe Switch
 	7160  PM71160 Switchtec PSXs 160xG7 Secure-capable Programmable PCIe Switch
 	7164  PM71064 Switchtec PSXs 64xG7 Secure-capable Programmable PCIe Switch
+	7220  PM72320 Switchtec PFX 320xG7 Fanout PCIe Switch
 	7244  PM72144 Switchtec PFX 144xG7 Fanout PCIe Switch
 	7248  PM72048 Switchtec PFX 48xG7 Fanout PCIe Switch
 	7260  PM72160 Switchtec PFX 160xG7 Fanout PCIe Switch
@@ -17485,6 +17534,7 @@
 	7364  PM7364 [FREEDM - 32 Frame Engine & Datalink Mgr]
 	7375  PM7375 [LASAR-155 ATM SAR]
 	7384  PM7384 [FREEDM - 84P672 Frm Engine & Datalink Mgr]
+	7420  PM74320 Switchtec PSX 320xG7 Programmable PCIe Switch
 	7444  PM74144 Switchtec PSX 144xG7 Programmable PCIe Switch
 	7448  PM74048 Switchtec PSX 48xG7 Programmable PCIe Switch
 	7460  PM74160 Switchtec PSX 160xG7 Programmable PCIe Switch
@@ -19128,7 +19178,7 @@
 		1028 249b  MTFDMBQ7T6THM-2BP1DABDA
 		1028 249c  MTFDMBQ15T3THM-2BP1DABDA
 		1028 249d  MTFDMBQ30T7THM-2BP1DABDA
-	51ce  9650 PRO NVMe SSD
+	51ce  9650 MAX NVMe SSD
 		1028 2492  MTFDMBQ6T4THP-2BP1DFCDA
 		1028 2493  MTFDMBQ12T8THP-2BP1DFCDA
 		1028 2494  MTFDMBQ25T6THP-2BP1DFCDA
@@ -20012,6 +20062,7 @@
 # Virtual Video Card Device for Windows Remote Desktop (RDP)
 	008c  Basic Render Driver
 	008e  Basic Render Driver
+	00ba  Microsoft Azure Network Adapter
 	5353  Hyper-V virtual VGA
 	5801  XMA Decoder (Xenon)
 	5802  SATA Controller - CdRom (Xenon)
@@ -20894,6 +20945,71 @@
 	6888  T62100-6088 Unified Wire Ethernet Controller [VF]
 	6889  T62100-6089 Unified Wire Ethernet Controller [VF]
 	688a  T62100-608a Unified Wire Ethernet Controller [VF]
+	7001  T7250 Unified Wire Ethernet Controller
+	7002  S7250 Unified Wire Ethernet Controller
+	7003  T7450 Unified Wire Ethernet Controller
+	7004  S7450 Unified Wire Ethernet Controller
+	7005  T72200 Unified Wire Ethernet Controller
+	7006  S72200 Unified Wire Ethernet Controller
+	7007  T72200-FH Unified Wire Ethernet Controller
+	7008  S71400 Unified Wire Ethernet Controller
+	7009  S7210-BT Unified Wire Ethernet Controller
+	700d  S72200-OCP3 Unified Wire Ethernet Controller
+	700e  S7450-OCP3 Unified Wire Ethernet Controller
+	700f  S7410-BT-OCP3 Unified Wire Ethernet Controller
+	7010  S7210-BT-A Unified Wire Ethernet Controller
+	7401  T7250 Unified Wire Ethernet Controller
+	7402  S7250 Unified Wire Ethernet Controller
+	7403  T7450 Unified Wire Ethernet Controller
+	7404  S7450 Unified Wire Ethernet Controller
+	7405  T72200 Unified Wire Ethernet Controller
+	7406  S72200 Unified Wire Ethernet Controller
+	7407  T72200-FH Unified Wire Ethernet Controller
+	7408  S71400 Unified Wire Ethernet Controller
+	7409  S7210-BT Unified Wire Ethernet Controller
+	740d  S72200-OCP3 Unified Wire Ethernet Controller
+	740e  S7450-OCP3 Unified Wire Ethernet Controller
+	740f  S7410-BT-OCP3 Unified Wire Ethernet Controller
+	7410  S7210-BT-A Unified Wire Ethernet Controller
+	7501  T7250 Unified Wire Storage Controller
+	7502  S7250 Unified Wire Storage Controller
+	7503  T7450 Unified Wire Storage Controller
+	7504  S7450 Unified Wire Storage Controller
+	7505  T72200 Unified Wire Storage Controller
+	7506  S72200 Unified Wire Storage Controller
+	7507  T72200-FH Unified Wire Storage Controller
+	7508  S71400 Unified Wire Storage Controller
+	7509  S7210-BT Unified Wire Storage Controller
+	750d  S72200-OCP3 Unified Wire Storage Controller
+	750e  S7450-OCP3 Unified Wire Storage Controller
+	750f  S7410-BT-OCP3 Unified Wire Storage Controller
+	7510  S7210-BT-A Unified Wire Storage Controller
+	7601  T7250 Unified Wire Storage Controller
+	7602  S7250 Unified Wire Storage Controller
+	7603  T7450 Unified Wire Storage Controller
+	7604  S7450 Unified Wire Storage Controller
+	7605  T72200 Unified Wire Storage Controller
+	7606  S72200 Unified Wire Storage Controller
+	7607  T72200-FH Unified Wire Storage Controller
+	7608  S71400 Unified Wire Storage Controller
+	7609  S7210-BT Unified Wire Storage Controller
+	760d  S72200-OCP3 Unified Wire Storage Controller
+	760e  S7450-OCP3 Unified Wire Storage Controller
+	760f  S7410-BT-OCP3 Unified Wire Storage Controller
+	7610  S7210-BT-A Unified Wire Storage Controller
+	7801  T7250 Unified Wire Ethernet Controller [VF]
+	7802  S7250 Unified Wire Ethernet Controller [VF]
+	7803  T7450 Unified Wire Ethernet Controller [VF]
+	7804  S7450 Unified Wire Ethernet Controller [VF]
+	7805  T72200 Unified Wire Ethernet Controller [VF]
+	7806  S72200 Unified Wire Ethernet Controller [VF]
+	7807  T72200-FH Unified Wire Ethernet Controller [VF]
+	7808  S71400 Unified Wire Ethernet Controller [VF]
+	7809  S7210-BT Unified Wire Ethernet Controller [VF]
+	780d  S72200-OCP3 Unified Wire Ethernet Controller [VF]
+	780e  S7450-OCP3 Unified Wire Ethernet Controller [VF]
+	780f  S7410-BT-OCP3 Unified Wire Ethernet Controller [VF]
+	7810  S7210-BT-A Unified Wire Ethernet Controller [VF]
 	a000  PE10K Unified Wire Ethernet Controller
 1426  Storage Technology Corp.
 1427  Better On-Line Solutions
@@ -21217,6 +21333,18 @@
 # NVMe PM1755 MU U.2 6.4TB
 		1028 23a0  MZWL96T4HFLAAD3
 	ac02  NVMe SSD Controller PM1763/PM1765
+# Dell NVMe PM1763 RI TCG E3.S 3.84TB
+		1028 249e  MZ3LD3T8HELVAD7
+# Dell NVMe PM1763 RI TCG E3.S 7.6TB
+		1028 249f  MZ3LD7T6HELDAD7
+# Dell NVMe PM1763 RI TCG E3.S 15TB
+		1028 24a0  MZ3LD15THEL1AD7
+# Dell NVMe PM1763 RI TCG E3.S 30TB
+		1028 24a1  MZ3LD30THELFAD7
+# Dell NVMe PM1765 MU TCG E3.S 3.2TB
+		1028 24a2  MZ3LD3T2HELVAD7
+# Dell NVMe PM1765 MU TCG E3.S 6.4TB
+		1028 24a3  MZ3LD6T4HELDAD7
 	ecec  Exynos 8895 PCIe Root Complex
 144e  OLITEC
 144f  Askey Computer Corp.
@@ -23238,13 +23366,16 @@
 	02a1  NVLink-8 Switch RMA
 	02a2  Spectrum-7 in Flash Recovery Mode
 	02a3  Spectrum-7 RMA
-# 400G Retimer
-	02a6  OrionR
+# Namechange
+	02a6  OrionR Flash Recovery
 	02a7  OrionR RMA
 # Spectrum-8 in Flash Recovery Mode
 	02a8  Spectrum-8 in Flash Recovery Mode
 # Spectrum-8 RMA
 	02a9  Spectrum-8 RMA
+# 400G DSP
+	02aa  OrionC Flash Recovery
+	02ab  OrionC RMA
 	1002  MT25400 Family [ConnectX-2 Virtual Function]
 	1003  MT27500 Family [ConnectX-3]
 		1014 04b5  PCIe3 40GbE RoCE Converged Host Bus Adapter for Power
@@ -23455,17 +23586,20 @@
 	a2dd  BF4 Family Crypto enabled [BlueField-4 SoC Crypto enabled]
 	a2de  BF4 Family Crypto disabled [BlueField-4 SoC Crypto disabled]
 	a2df  BF4 Family integrated network controller [BlueField-4 integrated network controller]
+	a2e2  BF5 Family integrated network controller [BlueField-5 integrated network controller]
 	b200  ArcusE
 	b201  LibraE
 	b202  Arcus2
 	b203  Arcus3
 	b204  OrionR
+	b205  OrionC
 	c2d1  BlueField DPU Family Auxiliary Communication Channel [BlueField Family]
 	c2d2  MT416842 BlueField SoC management interfac
 	c2d3  MT42822 BlueField-2 SoC Management Interface
 	c2d4  MT43162 BlueField-3 Lx SoC Management Interface
 	c2d5  MT43244 BlueField-3 SoC Management Interface
 	c2d6  BF4 Family Management Interface [BlueField-4 SoC Management Interface]
+	c2d7  BF5 Family Management Interface [BlueField-5 SoC Management Interface]
 # SwitchX-2, 40GbE switch
 	c738  MT51136
 	c739  MT51136 GW
@@ -24462,25 +24596,109 @@
 		1761 086c  40-576-001
 		1761 0881  40-584-001
 		1761 311a  42-738-001
+		1761 3188  40-166-001
+		1761 3189  40-166-002
+		1761 318a  40-166-101
+		1761 318b  40-166-102
+		1761 318c  40-166-201
+		1761 318d  40-166-202
+		1761 318e  40-166-203
 		1761 3190  41-765-004
 		1761 31ab  41-670-003
+		1761 31dc  40-204-001
+		1761 31e3  40-153-001(-HI)
+		1761 31e4  40-158-001(-HI)
+		1761 31eb  40-182A-011
+		1761 31f0  40-203-001
+		1761 31f1  40-203-002
+		1761 3203  40-184A-002
+		1761 3206  40-191B-012(-HI)
+		1761 3207  40-192A-012
+		1761 320b  40-161A-101(-HI)
+		1761 320c  40-161A-102(-HI)
+		1761 3212  40-182A-012
+		1761 3219  40-166-901
+		1761 321a  40-161A-903
+		1761 321c  40-139A-101
+		1761 321d  40-139A-102
+		1761 321e  40-139A-201
+		1761 321f  40-139A-202
+		1761 322b  40-193A-002
+		1761 322e  40-161A-001(-HI)
+		1761 3232  40-148A-201
+		1761 323b  40-146A-002
+		1761 323c  40-146A-202
+		1761 3242  40-161A-003
+		1761 3251  40-190C-012
+		1761 3252  40-190C-312
+		1761 3254  40-145A-201
+		1761 3255  40-145A-201-NC
+		1761 325b  40-158-103(-HI)
+		1761 3263  40-161A-002(-HI)
+		1761 3267  40-145A-001(-NC)
+		1761 3282  40-184A-001(-HI)
+		1761 328d  40-204-002
+		1761 3293  40-153-003
+		1761 3294  40-153-103
+		1761 329f  40-161A-902
+		1761 32a6  40-145A-101
+		1761 32b1  40-139A-903
+		1761 32b6  40-153-002(-HI)
+		1761 32b8  40-148A-001
+		1761 32c4  40-140B-221
+		1761 32c5  40-185A-002
+		1761 32cc  40-158-002(-HI)
+		1761 32d5  40-132A-201
+		1761 32d8  40-230-050-HI
+		1761 32d9  40-230-055-HI
+		1761 32eb  40-158-104(-HI)
+		1761 32ef  40-132A-202
+		1761 32f0  40-131A-001
+		1761 32f9  40-131A-201
+		1761 330c  40-139A-401
+		1761 331c  40-140B-121
 		1761 331f  50-297A-014
 		1761 3320  50-297A-050
 		1761 3321  50-297A-056
+		1761 3332  40-132A-101
+		1761 3333  40-131A-101
+		1761 334e  40-190C-212
+		1761 3352  40-205-008
 		1761 3353  50-110B-121
+		1761 3355  40-100A-001
+		1761 3357  40-183B-011
+		1761 335c  40-200A-008
 		1761 335d  50-190A-002
 		1761 3366  41-625-004
 		1761 3368  50-297A-130
+		1761 336a  40-205-004
 		1761 3372  50-297A-122
+		1761 3379  40-132A-102
 		1761 337c  50-297A-144
+		1761 3394  40-201A-008
+		1761 3396  40-140B-021
 		1761 3397  50-297A-030
+		1761 339a  40-153-004
+		1761 339d  40-161A-913
 		1761 33a1  40-419-004
 		1761 33a3  41-770-002
+		1761 33ac  40-136A-211
+		1761 33af  40-136A-111
+		1761 33b3  40-230-056-HI
 		1761 33b4  50-297A-034
+		1761 33b5  40-190C-112
+		1761 33bf  40-139A-301
+		1761 33ce  40-158-201
+		1761 33cf  40-153-201
 		1761 33d1  50-297A-151
+		1761 33e5  40-166-401
+		1761 33e6  40-166-501
+		1761 33e8  40-166-911
 		1761 33ed  50-297A-013
 		1761 33f0  50-297A-040
 		1761 33f1  50-297A-031
+		1761 33fa  50-297A-033
+		1761 33ff  40-220A-201-S1
 		1761 3714  42-297A-050
 1771  InnoVISION Multimedia Ltd.
 1775  General Electric
@@ -25807,6 +26025,7 @@
 	5028  PS5028-E28 PCIe5 NVMe Controller
 	5029  PS5029-E29T PCIe4 NVMe Controller (DRAM-less)
 	5031  PS5031-E31T PCIe5 NVMe Controller
+	5033  PS5033-E33T PCIe4 NVMe Controller
 	5037  PS5037-E37T PCIe5 NVMe Controller (DRAM-less)
 	5302  PS5302-X2 PCIe5 NVMe Controller
 1989  Montilio Inc.
@@ -26124,9 +26343,11 @@
 		1022 000e  Xilinx VCU128
 		1022 000f  Xilinx Alveo U55C
 		1022 0010  Xilinx Varium C1100
+		1022 0014  Xilinx V80
 		1022 100d  Xilinx KCU1500 Extended
 		1022 100f  Xilinx Alveo U55C Extended
 		1022 1010  Xilinx Varium C1100 Extended
+		1022 1014  Xilinx V80 Extended
 		12ba 0002  XUPVV8 VU13P
 		12ba 0013  XUPVV8 VU9P
 		1a4a 0003  PGP Card GEN3
@@ -26421,6 +26642,8 @@
 		1af4 1100  QEMU
 	1069  Virtio 1.0 GPIO
 		1af4 1100  QEMU
+# Non-standard virtio device type 63 (virtio-wl), implemented by crosvm (ChromeOS VMM)
+	107f  Virtio wayland
 	1110  QEMU Inter-VM shared memory device
 		1af4 1100  QEMU
 1af5  Netezza Corp.
@@ -26886,6 +27109,7 @@
 # based on PCIe 4TG2-P Controller, for 4TS2-P series
 	523a  PCIe 4TS2-P Controller
 	523b  PCIe 4IG2-P Controller
+	5638  PCIe 4TS3-P Controller
 # based on SM8366 Controller
 	8366  PCIe 5TS-P Controller
 1bcd  Apacer Technology
@@ -26953,6 +27177,7 @@
 	7011  RX0xxx
 1bf5  Greenliant
 	1000  G7200 series U.2 NVMe SSD
+	e040  ArmourDrive NVMe SSD (DRAM-less)
 1bfc  Duagon AG
 1bfd  EeeTOP
 1c00  WCH (Nanjing Qinheng Microelectronics Co., Ltd.)
@@ -27103,6 +27328,7 @@
 	243b  PE6110 NVMe Solid State Drive
 		1c5c 0100  PE6110 NVMe Solid State Drive
 	2527  PE4010 NVMe Solid State Drive
+	2570  PEB210 E1.S
 	2839  PE8000 Series NVMe Solid State Drive
 		1028 2143  DC NVMe SED PE8010 RI U.2 960GB
 		1028 2144  DC NVMe PE8010 RI U.2 960GB
@@ -27367,6 +27593,7 @@
 	41c3  SM2P41C3 NVMe SSD (DRAM-less)
 	41c8  SM2P41C8 NVMe SSD (DRAM-less)
 	41d3  SM2P41D3 NVMe SSD (DRAM-less)
+	41d8  SM2P41D8Q NVMe SSD (DRAM-less)
 	5236  XPG GAMMIX S70 BLADE NVMe SSD
 	5350  XPG GAMMIX S50, S50 Lite NVMe SSD
 # PREMIUM NVMe SSD for PlayStation 5
@@ -29204,6 +29431,7 @@
 	0020  Gemini-II
 		1e4c 0011  Leda-E2 rev 1.1
 		1e4c 0020  G2-Edge
+		1e4c 0030  Leda-H2
 1e50  IP3 Tech (HK) Limited
 1e52  Tenstorrent Inc
 	401e  Wormhole
@@ -29418,7 +29646,7 @@
 1ed2  FuriosaAI, Inc.
 	0000  Warboy
 	0001  RNGD
-	0002  RNGD-Plus
+	0002  RNGD-P
 	2222  RNGD-S
 1ed3  Yeston
 1ed5  Moore Threads Technology Co.,Ltd
@@ -29491,9 +29719,11 @@
 		1ee4 0415  NVMe SSD U.2 1.92TB (P8118Z3)
 		1ee4 0416  NVMe SSD U.2 3.84TB (P8118Z3)
 		1ee4 0417  NVMe SSD U.2 7.68TB (P8118Z3)
+		1ee4 0418  NVMe SSD U.2 15.36TB (P8118Z3)
 		1ee4 0425  NVMe SSD U.2 1.6TB (P8118Z3)
 		1ee4 0426  NVMe SSD U.2 3.2TB (P8118Z3)
 		1ee4 0427  NVMe SSD U.2 6.4TB (P8118Z3)
+		1ee4 0428  NVMe SSD U.2 12.8TB (P8118Z3)
 		1ee4 0515  NVMe SSD U.2 1.92TB (P8118Z4)
 		1ee4 0516  NVMe SSD U.2 3.84TB (P8118Z4)
 		1ee4 0517  NVMe SSD U.2 7.68TB (P8118Z4)
@@ -29538,6 +29768,12 @@
 		1ee4 0b25  NVMe SSD U.2 1.6TB (P8118H3)
 		1ee4 0b26  NVMe SSD U.2 3.2TB (P8118H3)
 		1ee4 0b27  NVMe SSD U.2 6.4TB (P8118H3)
+		1ee4 0c16  NVMe SSD U.2 3.84TB (P8218Z3)
+		1ee4 0c17  NVMe SSD U.2 7.68TB (P8218Z3)
+		1ee4 0c18  NVMe SSD U.2 15.36TB (P8218Z3)
+		1ee4 0c26  NVMe SSD U.2 3.2TB (P8218Z3)
+		1ee4 0c27  NVMe SSD U.2 6.4TB (P8218Z3)
+		1ee4 0c28  NVMe SSD U.2 12.8TB (P8218Z3)
 		1ee4 3013  NVMe SSD AIC 480GB (P8118E)
 		1ee4 3014  NVMe SSD AIC 960GB (P8118E)
 		1ee4 3015  NVMe SSD AIC 1.92TB (P8118E)
@@ -29727,6 +29963,14 @@
 		1ee4 1825  NVMe SSD M.2 1.6TB (P8118H4)
 		1ee4 1826  NVMe SSD M.2 3.2TB (P8118H4)
 		1ee4 1827  NVMe SSD M.2 6.4TB (P8118H4)
+# Gen5
+	2180  PETAIO P8218 NVMe U2 Series
+		1ee4 0416  NVMe SSD U.2 3.84TB (P8218Z3)
+		1ee4 0417  NVMe SSD U.2 7.68TB (P8218Z3)
+		1ee4 0418  NVMe SSD U.2 15.36TB (P8218Z3)
+		1ee4 0426  NVMe SSD U.2 3.2TB (P8218Z3)
+		1ee4 0427  NVMe SSD U.2 6.4TB (P8218Z3)
+		1ee4 0428  NVMe SSD U.2 12.8TB (P8218Z3)
 1ee9  SUSE LLC
 1eec  Viscore Technologies Ltd
 	0102  VSE250231S Dual-port 10Gb/25Gb Ethernet PCIe
@@ -30227,6 +30471,7 @@
 	6111  TE5481 Series NVMe PCIe Gen5x4 SSD
 1f9d  Axelera AI
 	0001  Europa AIPU
+	0002  Titania AIPU
 	1100  Metis AIPU (rev 02)
 	11aa  Metis AIPU (rev 01)
 1fa4  Shandong SinoChip Semiconductors Co., Ltd
@@ -30428,6 +30673,8 @@
 		1ff2 0c11  10GE Ethernet Adapter 1160-2X
 	10a2  NIC1160 Ethernet Controller Virtual Function Family
 	10b1  NIC 1260 Ethernet Controller Family
+# NIC-ETH6Z0F-LP-2P 2x25GbE PCIe Network Adapter
+		193d 1037  NIC-ETH6Z0F-LP-2P
 	10b2  NIC 1260 Ethernet Controller Virtual Function Family
 	10b3  NIC 1260C Ethernet Controller Family
 	10b4  NIC 1260C Ethernet Controller Virtual Function Family
@@ -30512,6 +30759,9 @@
 		2036 0864  NF1618 Family NX864 (1*200GE)
 		2036 0865  NF1618 Family NX865 (2*200GE)
 	1619  NF1618 Family Virtual Function
+	7000  Netforward PolarBear Ethernet Switch ASIC
+		2036 7060  Netforward NF7060 Datacenter Ethernet Switch ASIC
+		2036 7061  Netforward NF7061 Datacenter Ethernet Switch ASIC
 	8000  NP36xxx PCIe Gen 6 Switch
 		2036 0104  NP36104 PCIe Gen 6 26 port/104 lane Switch Upstream/Downstream Port
 		2036 0144  NP36144 PCIe Gen 6 36 port/144 lane Switch Upstream/Downstream Port
@@ -30736,6 +30986,8 @@
 20c0  ExpectedIT GmbH
 20c1  Suzhou Yige Technology Co., Ltd.
 	1234  YG Testchip
+# Vendor ID 20ca assigned by PCI-SIG.
+20ca  Hangzhou Hualan Microelectronique Co.,Ltd.
 20d0  Telin Semiconductor (Wuhan) Co., Ltd.
 	2001  PACIFIC-S1 NVMe SSD
 20d2  Awide Labs LTD.
@@ -30833,6 +31085,51 @@
 	0304  D35 Family [D3]
 	0305  D35 Family [HC3]
 2165  Dnotitia Inc.
+# Vendor ID 2167 assigned by PCI-SIG
+2167  Belling Yoroo Tech Co.. Ltd.
+216d  Activara Technology Pte. Ltd.
+	3231  MR50104 MacRitchie PCIe Gen5 Switch
+# Baovix Technology Co., Ltd vendor ID=2178
+2178  Baovix Technology Co., Ltd
+	4000  M.2 Gen4 NVMe SSD
+	4200  N400 M.2 Gen4 NVMe SSD
+	5000  M.2 Gen4 NVMe SSD
+	5200  N500 M.2 Gen5 NVMe SSD
+	e400  U.2 Gen4 SSD
+	e410  U.2 Gen4 SSD
+	e500  U.2 Gen5 SSD
+	e510  U.2 Gen5 SSD
+	e520  U.2 Gen5 SSD
+	e600  U.2 Gen4 SSD
+	e660  U.2 Gen4 SSD
+	e800  U.2 Gen5 SSD
+	e820  U.2 Gen5 SSD
+	e830  U.2 Gen5 SSD
+217a  Huaxun Group Limited
+	0031  SQ9A4 M.2 SSD 480GB
+	0032  SQ9A4 M.2 SSD 960GB
+	0033  SQ9A4 M.2 SSD 1600GB
+	0034  SQ9A4 M.2 SSD 1920GB
+	0035  SQ9A4 M.2 SSD 3200GB
+	0036  SQ9A4 M.2 SSD 3840GB
+	0037  SQ9A4 M.2 SSD 6400GB
+	0038  SQ9A4 M.2 SSD 7680GB
+	0041  SharQ 9A4 PCIE4.0 1600GB
+	0042  SharQ 9A4 PCIE4.0 1920GB
+	0043  SharQ 9A4 PCIE4.0 3200GB
+	0044  SharQ 9A4 PCIE4.0 3840GB
+	0045  SharQ 9A4 PCIE4.0 6400GB
+	0046  SharQ 9A4 PCIE4.07680GB
+	0047  SharQ 9A4 PCIE4.0 12800GB
+	0048  SharQ 9A4 PCIE4.0 15360GB
+	0512  SHARQ 005 1600GB
+	0513  SHARQ 005 1920GB
+	0514  SQ005 U.2 SSD 3.2TB
+	0515  SQ005 U.2 SSD 3.84TB
+	0516  SQ005 U.2 SSD 6.4TB
+	0517  SQ005 U.2 SSD 7.68TB
+	0518  SQ005 U.2 SSD 12.8TB
+	0519  SQ005 U.2 SSD 15.36TB
 21b4  Hunan Goke Microelectronics Co., Ltd
 21c3  21st Century Computer Corp.
 22b8  Flex-Logix Technologies
@@ -34342,15 +34639,36 @@
 	189a  Ethernet Connection E822-L 1GbE
 	18a0  Atom Processor P5xxx Series QAT
 	18a1  C4XXX Series QAT Virtual Function
+	18a2  Ice Lake-D PCH PCIe Cluster 2 Root Port 11
+	18a4  Ice Lake-D PCH PCIe Cluster 0 Root Port 0
+	18a5  Ice Lake-D PCH PCIe Cluster 0 Root Port 1
+	18a6  Ice Lake-D PCH PCIe Cluster 0 Root Port 2
+	18a7  Ice Lake-D PCH PCIe Cluster 0 Root Port 3
+	18a8  Ice Lake-D PCH PCIe Cluster 1 Root Port 4
+	18a9  Ice Lake-D PCH PCIe Cluster 1 Root Port 5
+	18aa  Ice Lake-D PCH PCIe Cluster 1 Root Port 6
+	18ab  Ice Lake-D PCH PCIe Cluster 1 Root Port 7
+	18ac  Ice Lake-D Host SMBus Controller
+	18ad  Ice Lake-D PCH PCIe Cluster 2 Root Port 8
+	18ae  Ice Lake-D PCH PCIe Cluster 2 Root Port 9
+	18af  Ice Lake-D PCH PCIe Cluster 2 Root Port 10
 	18b3  Atom Processor P5xxx Series SATA Controller
 	18d0  Atom Processor P5xxx Series USB xHCI Controller
 	18d3  Atom Processor P5xxx Series MEI Controller
+	18d4  Ice Lake-D MEI Controller
 	18d6  Atom Processor P5xxx Series MEI Controller
+	18d8  Ice Lake-D HSUART
+	18da  Ice Lake-D Virtual Root Port for Intel QAT
+	18db  Ice Lake-D eMMC Controller
+	18dc  Ice Lake-D LPC/eSPI Controller
+	18dd  Ice Lake-D PCH Bridge Control
+	18de  Ice Lake-D PMC
 	18df  Atom Processor P5xxx Series SMBus Controller
 	18e0  Atom Processor P5xxx Series SPI Controller
 	18e1  Atom Processor P5xxx Series Trace Hub
 	18ee  200xx Series QAT
 	18ef  200xx Series QAT Virtual Function
+	18f2  Ice Lake-D SATA Controller
 	18f3  Atom Processor P5xxx Series SATA Controller
 	1900  Xeon E3-1200 v5/E3-1500 v5/6th Gen Core Processor Host Bridge/DRAM Registers
 	1901  6th-10th Gen Core Processor PCIe Controller (x16)
@@ -35075,9 +35393,10 @@
 	2088  Sky Lake-E DDRIO Registers
 	208d  Sky Lake-E CHA Registers
 	208e  Sky Lake-E CHA Registers
-# Engineering sample GPU
-	2240  Larrabee
-	2241  Larrabee
+	2240  Larrabee E0
+	2241  Larrabee E1
+	2242  Larrabee Ec
+	2243  Larrabee E3
 	2249  Knights Ferry coprocessor
 	224a  Knights Ferry coprocessor
 	2250  Xeon Phi coprocessor 5100 series
@@ -38097,6 +38416,7 @@
 	345c  Ice Lake PCU Registers
 	345d  Ice Lake PCU Registers
 	345e  Ice Lake PCU Registers
+	345f  Ice Lake PCU Registers
 	347a  Ice Lake PCI Express Root Port A
 	347b  Ice Lake PCI Express Root Port B
 	347c  Ice Lake PCI Express Root Port C
@@ -40612,45 +40932,46 @@
 	9840  Lakefield GT2 [UHD Graphics]
 	9841  Lakefield GT1.5 [UHD Graphics]
 	98fa  Lakefield UFS Controller
-	9a01  11th Gen Core Processor PCIe Controller #1
+	9a01  11th Gen Core Processor PCIe Root Port
 	9a02  11th Gen Core Processor UP4 2 Cores Host Bridge/DRAM Controller
 	9a03  11th Gen Core Processor Dynamic Tuning Technology
 	9a04  11th Gen Core Processor UP3 2 Cores Host Bridge/DRAM Controller
-	9a05  11th Gen Core Processor PCIe Controller #2
-	9a07  11th Gen Core Processor PCIe Controller #3
-	9a09  11th Gen Core Processor PCIe Controller
-	9a0b  Volume Management Device NVMe RAID Controller
-	9a0d  Tigerlake Telemetry Aggregator Driver
-	9a0f  11th Gen Core Processor PCIe Controller #0
-	9a11  GNA Scoring Accelerator module
-	9a12  Tiger Lake-UP4 4 cores Host Bridge/DRAM Registers
-	9a13  Tiger Lake-LP Thunderbolt 4 USB Controller
-	9a14  Tiger Lake-UP3/H35 4 cores Host Bridge/DRAM Registers
-	9a15  Tiger Lake xDCI Controller
-	9a17  Tiger Lake-H Thunderbolt 4 USB Controller
-	9a19  Tiger Lake IPU6
-	9a1b  Tiger Lake-LP Thunderbolt 4 NHI #0
-	9a1d  Tiger Lake-LP Thunderbolt 4 NHI #1
-	9a1f  Tiger Lake-H Thunderbolt 4 NHI #0
-	9a21  Tiger Lake-H Thunderbolt 4 NHI #1
-	9a23  Tiger Lake-LP Thunderbolt 4 PCI Express Root Port #0
-	9a25  Tiger Lake-LP Thunderbolt 4 PCI Express Root Port #1
-	9a26  Tiger Lake-H 6 cores Host Bridge/DRAM Registers
-	9a27  Tiger Lake-LP Thunderbolt 4 PCI Express Root Port #2
-	9a29  Tiger Lake-LP Thunderbolt 4 PCI Express Root Port #3
-	9a2b  Tiger Lake-H Thunderbolt 4 PCI Express Root Port #0
-	9a2d  Tiger Lake-H Thunderbolt 4 PCI Express Root Port #1
-	9a2f  Tiger Lake-H Thunderbolt 4 PCI Express Root Port #2
-	9a31  Tiger Lake-H Thunderbolt 4 PCI Express Root Port #3
-	9a33  Tiger Lake Trace Hub
-	9a36  Tiger Lake-H 8 cores Host Bridge/DRAM Registers
-	9a39  Tiger Lake H IPU6-Slim
-	9a40  Tiger Lake-UP4 GT2 [Iris Xe Graphics]
-	9a49  TigerLake-LP GT2 [Iris Xe Graphics]
-	9a60  TigerLake-H GT1 [UHD Graphics]
-	9a68  TigerLake-H GT1 [UHD Graphics]
+	9a05  11th Gen Core Processor PCIe Root Port
+	9a07  11th Gen Core Processor PCIe Root Port
+	9a09  11th Gen Core Processor Host-PCIe Bridge
+	9a0b  11th Gen Core Processor Volume Management Device
+	9a0d  11th Gen Core Processor Crash Log and Telemetry
+	9a0f  11th Gen Core Processor PCIe Root Port
+	9a11  11th Gen Core Processor Gauss Newton Algorithm Device
+	9a12  11th Gen Core Processor UP4 4 Cores Host Bridge/DRAM Controller
+	9a13  11th Gen Core Processor USB-C xHCI
+	9a14  11th Gen Core Processor UP3/H35 4 Cores Host Bridge/DRAM Controller
+	9a15  11th Gen Core Processor USB-C xDCI
+	9a17  11th Gen Core Processor USB-C xHCI
+	9a19  11th Gen Core Processor Image Processing Unit
+	9a1a  11th Gen Core Processor UP3/H35-Refresh 4 Cores Host Bridge/DRAM Controller
+	9a1b  11th Gen Core Processor Thunderbolt DMA #0
+	9a1d  11th Gen Core Processor Thunderbolt DMA #1
+	9a1f  11th Gen Core Processor Thunderbolt DMA #0
+	9a21  11th Gen Core Processor Thunderbolt DMA #1
+	9a23  11th Gen Core Processor Thunderbolt PCIe Controller #0
+	9a25  11th Gen Core Processor Thunderbolt PCIe Controller #1
+	9a26  11th Gen Core Processor H 6 Cores Host Bridge/DRAM Controller
+	9a27  11th Gen Core Processor Thunderbolt PCIe Controller #2
+	9a29  11th Gen Core Processor Thunderbolt PCIe Controller #3
+	9a2b  11th Gen Core Processor USB-C PCIe Root Port #0
+	9a2d  11th Gen Core Processor USB-C PCIe Root Port #1
+	9a2f  11th Gen Core Processor USB-C PCIe Root Port #2
+	9a31  11th Gen Core Processor USB-C PCIe Root Port #3
+	9a33  11th Gen Core Processor Trace Hub
+	9a36  11th Gen Core Processor H 8 Cores Host Bridge/DRAM Controller
+	9a39  11th Gen Core Processor Image Processing Unit
+	9a40  11th Gen Core Processor UP4 GT2 [Iris Xe Graphics]
+	9a49  11th Gen Core Processor GT2 [Iris Xe Graphics]
+	9a60  11th Gen Core Processor H GT1 [UHD Graphics]
+	9a68  11th Gen Core Processor H GT1 [UHD Graphics]
 	9a70  Tiger Lake-H GT1 [UHD Graphics]
-	9a78  Tiger Lake-LP GT2 [UHD Graphics G4]
+	9a78  11th Gen Core Processor UP3/UP4 GT2
 	9b21  Comet Lake-U GT2 [UHD Graphics 620]
 	9b33  Comet Lake-S 6c Host Bridge/DRAM Controller
 	9b41  CometLake-U GT2 [UHD Graphics]
@@ -42816,7 +43137,9 @@ bdbd  Blackmagic Design
 	a137  DeckLink Studio 4K
 	a138  Decklink SDI 4K
 	a139  Intensity Pro 4K
+	a13a  Cintel Scanner
 	a13b  DeckLink Micro Recorder
+	a13c  Avid Artist DNxIO
 	a13d  DeckLink 4K Pro
 	a13e  UltraStudio 4K Extreme
 	a13f  DeckLink Quad 2
@@ -42825,9 +43148,29 @@ bdbd  Blackmagic Design
 	a142  UltraStudio HD Mini
 	a143  DeckLink Mini Recorder 4K
 	a144  DeckLink Mini Monitor 4K
+	a147  Avid Artist DNxIQ
 	a148  DeckLink SDI Micro
 	a14b  DeckLink 8K Pro
 	a14e  DeckLink Quad HDMI Recorder
+	a14f  UltraStudio 4K Mini
+	a150  Avid Artist DNxID
+	a154  UltraStudio Monitor 3G
+	a155  UltraStudio Recorder 3G
+	a158  DeckLink Mini Monitor HD
+	a159  DeckLink Mini Recorder HD
+	a15c  DeckLink IP HD
+	a15d  DeckLink IP HD Optical
+	a15e  DeckLink IP/SDI HD
+	a15f  DeckLink 8K Pro Mini
+	a160  Media Player 10G
+	a162  DeckLink IP 100G
+	a163  ATEM Mini Extreme ISO G2
+	a165  UltraStudio Mini Recorder 12G
+	a166  UltraStudio Mini Monitor 12G
+	a167  UltraStudio Mini Replay 12G
+	a170  UltraStudio Express Monitor 3G
+	a171  UltraStudio Express Recorder 3G
+	a172  UltraStudio Express HD
 	a1ff  eGPU RX580
 c001  TSI Telsys
 c0a9  Micron/Crucial Technology
@@ -43114,6 +43457,7 @@ edd8  ARK Logic Inc
 	a099  2000PV [Stingray]
 	a0a1  2000MT
 	a0a9  2000MI
+	a0b1  2000MI+ (Quadro64)
 efab  Enfabrica
 # Found on M2N68-AM Motherboard
 f043  ASUSTeK Computer Inc. (Wrong ID)
