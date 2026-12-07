@@ -1,14 +1,16 @@
 NAME=hwdata
-VERSION=$(shell awk '/Version:/ { print $$2 }' hwdata.spec)
-RELEASE=$(shell rpm -q --define 'dist %{nil}' --specfile --qf "%{release}" hwdata.spec)
+VERSION=$(shell awk '/Version:/ { print $$2 }' $(srcdir)/hwdata.spec)
+RELEASE=$(shell rpm -q --define 'dist %{nil}' --specfile --qf "%{release}" $(srcdir)/hwdata.spec)
 ifeq ($(shell git rev-parse --abbrev-ref HEAD 2>/dev/null | sed -n 's/^\([^0-9-]\+\).*/\L\1/p'), rhel)
     # add revision to tag name for rhel branches
-    TAGNAME := v$(VERSION)-$(RELEASE)
+    TAGNAME = v$(VERSION)-$(RELEASE)
 else
-    TAGNAME := v$(VERSION)
+    TAGNAME = v$(VERSION)
 endif
 SOURCEDIR := $(shell pwd)
-ARCHIVE := $(TAGNAME).tar.gz
+# TAGNAME and ARCHIVE must stay recursively expanded: expanding them here would
+# read hwdata.spec before Makefile.inc has defined srcdir.
+ARCHIVE = $(TAGNAME).tar.gz
 
 CVSROOT = $(shell cat CVS/Root 2>/dev/null || :)
 
@@ -22,16 +24,20 @@ IDFILES = pci.ids usb.ids oui.txt iab.txt pnp.ids
 # Preserve manually downloaded pnp.ids.csv (can't auto-download due to Cloudflare)
 .PRECIOUS: pnp.ids.csv
 
+# Overridden by Makefile.inc, which configure generates with the real source
+# directory. The default keeps an in-tree build working before it exists.
+srcdir ?= .
+
 include Makefile.inc
 
 all:
 
-Makefile.inc: configure
-	./configure
+Makefile.inc: $(srcdir)/configure
+	$(srcdir)/configure
 	@echo "$@ generated. Run the make again."
 	@exit 1
 
-hwdata.pc: hwdata.pc.in
+hwdata.pc: $(srcdir)/hwdata.pc.in
 	datadir="$(datadir)"; \
 	if [ "$${datadir#$(prefix)}" != "$$datadir" ]; then \
 		datadir="\$${prefix}$${datadir#$(prefix)}"; \
@@ -46,11 +52,11 @@ hwdata.pc: hwdata.pc.in
 install: Makefile.inc hwdata.pc
 	mkdir -p -m 755 $(DESTDIR)$(datadir)/$(NAME)
 	for foo in $(IDFILES) ; do \
-		install -m 644 $$foo $(DESTDIR)$(datadir)/$(NAME) ;\
+		install -m 644 $(srcdir)/$$foo $(DESTDIR)$(datadir)/$(NAME) ;\
 	done
 	@if [ "$(blacklist)" = true ]; then \
 		mkdir -p -m 755 $(DESTDIR)$(libdir)/modprobe.d ;\
-		install -m 644 -T blacklist.conf $(DESTDIR)$(libdir)/modprobe.d/dist-blacklist.conf ;\
+		install -m 644 -T $(srcdir)/blacklist.conf $(DESTDIR)$(libdir)/modprobe.d/dist-blacklist.conf ;\
 	fi;
 	mkdir -p -m 755 $(DESTDIR)$(datadir)/pkgconfig
 	install -m 644 hwdata.pc $(DESTDIR)$(datadir)/pkgconfig/
@@ -71,16 +77,16 @@ changelog:
 	@(GIT_DIR=.git git log > .changelog.tmp && mv .changelog.tmp ChangeLog || rm -f .changelog.tmp) || (touch ChangeLog; echo 'git directory not found: installing possibly empty changelog.' >&2)
 
 check:
-	@lspci -A dump -O dump.name=lspci-dump.txt -i pci.ids > /dev/null || \
-		{ echo "FAILURE: lspci -A dump -O dump.name=lspci-dump.txt -i pci.ids"; exit 1; } && echo "OK: lspci -A dump -O dump.name=lspci-dump.txt -i pci.ids"
-	@./check-pci-ids.py || { echo "FAILURE: ./check-pci-ids.py"; exit 1; } && echo "OK: ./check-pci-ids.py"
-	@./check-usb-ids.sh
+	@lspci -A dump -O dump.name=$(srcdir)/lspci-dump.txt -i $(srcdir)/pci.ids > /dev/null || \
+		{ echo "FAILURE: lspci -A dump -O dump.name=$(srcdir)/lspci-dump.txt -i $(srcdir)/pci.ids"; exit 1; } && echo "OK: lspci -A dump -O dump.name=$(srcdir)/lspci-dump.txt -i $(srcdir)/pci.ids"
+	@$(srcdir)/check-pci-ids.py $(srcdir)/pci.ids || { echo "FAILURE: $(srcdir)/check-pci-ids.py"; exit 1; } && echo "OK: $(srcdir)/check-pci-ids.py"
+	@$(srcdir)/check-usb-ids.sh $(srcdir)/usb.ids
 	@for file in $(IDFILES); do \
-	    iconv -f UTF-8 "$$file" >/dev/null || { echo "FAILURE: $$file is not valid UTF-8 data"; exit 1; }; \
+	    iconv -f UTF-8 "$(srcdir)/$$file" >/dev/null || { echo "FAILURE: $$file is not valid UTF-8 data"; exit 1; }; \
 	    echo "OK: $$file is valid UTF-8 data"; \
 	done
-	@echo -n "CHECK date of pci.ids: "; grep "Date:" pci.ids | cut -d ' ' -f 5
-	@echo -n "CHECK date of usb.ids: "; grep "Date:" usb.ids | cut -d ' ' -f 6
+	@echo -n "CHECK date of pci.ids: "; grep "Date:" $(srcdir)/pci.ids | cut -d ' ' -f 5
+	@echo -n "CHECK date of usb.ids: "; grep "Date:" $(srcdir)/usb.ids | cut -d ' ' -f 6
 
 create-archive:
 	@rm -rf $(TAGNAME) $(TAGNAME).tar*  2>/dev/null
@@ -109,7 +115,7 @@ clean:
 	    *.downloaded *.utf8 *.orig *.converted hwdata.pc ChangeLog clog
 	@# Note: pnp.ids.csv is preserved (must be manually downloaded)
 
-clog: hwdata.spec
+clog: $(srcdir)/hwdata.spec
 	@sed -n '/^%changelog/,/^$$/{/^%/d;/^$$/d;s/%%/%/g;p}' $< | tee $@
 
 download: $(IDFILES)

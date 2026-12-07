@@ -8,10 +8,13 @@ if [[ "${NO_DOCKER:-0}" == 1 ]]; then
     exit 0
 fi
 
+# podman needs an absolute path for the bind mount
+usb_ids=`readlink -f "${1:-usb.ids}"`
+
 tmpdir=`mktemp -d`
 echo "Listing usb devices:"
 podman run -t --privileged --rm=true \
-    -v `pwd`/usb.ids:/usr/share/hwdata/usb.ids:ro \
+    -v "$usb_ids":/usr/share/hwdata/usb.ids:ro \
     -v "$tmpdir:/mnt/out" \
     vcrhonek/hwdata-check \
     /bin/bash -c 'lsusb 2>/mnt/out/err.out; python3 /usr/share/doc/python3-hwdata/example.py 2>>/mnt/out/err.out' || :

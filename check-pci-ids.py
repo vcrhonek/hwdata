@@ -9,7 +9,7 @@ vendor_id = None
 device_id = None
 lineno    = 1
 
-file = open("pci.ids")
+file = open(sys.argv[1] if len(sys.argv) > 1 else "pci.ids")
 hexnum = '([0-9a-fA-F]{4})'
 desc = '(.*\\S)'
 
