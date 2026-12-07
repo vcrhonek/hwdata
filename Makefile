@@ -85,8 +85,8 @@ check:
 	    iconv -f UTF-8 "$(srcdir)/$$file" >/dev/null || { echo "FAILURE: $$file is not valid UTF-8 data"; exit 1; }; \
 	    echo "OK: $$file is valid UTF-8 data"; \
 	done
-	@echo -n "CHECK date of pci.ids: "; grep "Date:" $(srcdir)/pci.ids | cut -d ' ' -f 5
-	@echo -n "CHECK date of usb.ids: "; grep "Date:" $(srcdir)/usb.ids | cut -d ' ' -f 6
+	@printf '%s' "CHECK date of pci.ids: "; grep "Date:" $(srcdir)/pci.ids | cut -d ' ' -f 5
+	@printf '%s' "CHECK date of usb.ids: "; grep "Date:" $(srcdir)/usb.ids | cut -d ' ' -f 6
 
 create-archive:
 	@rm -rf $(TAGNAME) $(TAGNAME).tar*  2>/dev/null
