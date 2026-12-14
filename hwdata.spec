@@ -1,4 +1,4 @@
-%global uprelease 9.24
+%global uprelease 9.25
 
 Name: hwdata
 Summary: Hardware identification and configuration data
@@ -43,6 +43,10 @@ The %{name}-devel package contains files for developing applications that use
 %{_datadir}/pkgconfig/%{name}.pc
 
 %changelog
+* Mon Dec 14 2026 Vitezslav Crhonek <vcrhonek@redhat.com> - 0.348-9.25
+- Update pci, usb and vendor ids
+  Resolves: RHEL-280183
+
 * Mon Aug 17 2026 Vitezslav Crhonek <vcrhonek@redhat.com> - 0.348-9.24
 - Update pci, usb and vendor ids
   Resolves: RHEL-178533
